@@ -98,13 +98,15 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import { Todo } from './todo';
 
-const mount = {
-  Todo: (el, props) => {
-    ReactDOM.render(<Todo {...props}></Todo>, el);
-  },
+const blocks = {
+  Todo: {
+    mount: (el, props) => {
+      ReactDOM.render(<Todo {...props}></Todo>, el);
+    },
+  }
 };
 
-export default mount;
+export default blocks;
 ```
 
 Vue
@@ -113,15 +115,17 @@ Vue
 import Vue from 'vue';
 import Todo from './todo';
 
-const mount = {
-  TodoList: (el, props) => {
-    new Vue({
-      render: (h) => h(Todo),
-    }).$mount(el);
+const blocks = {
+  Todo: {
+    mount: (el, props) => {
+      new Vue({
+        render: (h) => h(Todo),
+      }).$mount(el);
+    }
   },
 };
 
-export default mount;
+export default blocks;
 ```
 
 Vue3
@@ -130,14 +134,16 @@ Vue3
 import { createApp } from 'vue';
 import Todo from './todo.vue';
 
-const mount = {
-  LineChart: (el) => {
-    const app = createApp(Todo);
-    app.mount(el);
+const blocks = {
+  mount: {
+    Todo: (el) => {
+      const app = createApp(Todo);
+      app.mount(el);
+    }
   },
 };
 
-export default mount;
+export default blocks;
 ```
 
 ### 打包
